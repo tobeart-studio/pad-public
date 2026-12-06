@@ -1,0 +1,24 @@
+.board-profile { margin: 0; color: #46534b; font-size: .88rem; }
+.cards-workspace .preview { min-height: 0; }
+.card-device { max-width: 100%; }
+.card-device canvas {
+  width: min(330px, 39vw, 41.06dvh);
+  height: auto;
+  aspect-ratio: 684 / 1216;
+  touch-action: none;
+  user-select: none;
+}
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+fieldset > label { display: grid; gap: 3px; font-size: .85rem; }
+fieldset > p { min-height: 3em; }
+.audio-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.audio-controls input { accent-color: var(--green); }
+@media (max-width: 720px) {
+  .card-device canvas { width: min(305px, 72vw, 38dvh); }
+}

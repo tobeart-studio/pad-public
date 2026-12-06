@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f0e7">
+  <title>英语单词卡 · PAD 设备模拟器</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="word-cards.css">
+  <script type="module" src="word-cards.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>英语单词卡</h1>
+      <p class="board-profile">Metalio E-Ink4 Plus</p>
+    </header>
+    <div class="workspace cards-workspace">
+      <section class="preview" aria-label="设备预览">
+        <div class="device card-device">
+          <canvas id="screen" width="684" height="1216" aria-label="英语单词卡触控屏"></canvas>
+        </div>
+        <output id="display-state" class="display-state">正在启动</output>
+      </section>
+      <aside class="controls" aria-labelledby="controls-title">
+        <h2 id="controls-title">词卡控制</h2>
+        <fieldset id="settings" disabled>
+          <label>单词<select id="word"></select></label>
+          <label>画风
+            <select id="style">
+              <option value="0">抖点 · Dither</option>
+              <option value="1">木刻 · Woodcut</option>
+              <option value="2">马克笔 · Marker</option>
+            </select>
+          </label>
+          <label>玩法<select id="mode"></select></label>
+          <p id="hint"></p>
+          <div class="audio-controls">
+            <button type="button" id="pronounce">播放读音</button>
+            <label><input id="mute" type="checkbox"> 静音</label>
+          </div>
+        </fieldset>
+        <dl class="status-panel">
+          <div><dt>屏幕</dt><dd>684 × 1216 · 1 位墨水屏</dd></div>
+          <div><dt>非黑白像素</dt><dd id="non-bw">—</dd></div>
+          <div><dt>已绘制帧</dt><dd id="frames">—</dd></div>
+        </dl>
+        <p id="error" class="error" role="alert" hidden></p>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

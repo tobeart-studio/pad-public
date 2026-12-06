@@ -1,0 +1,67 @@
+:root {
+  color-scheme: light;
+  color: #202d28;
+  background: #f4f0e7;
+  font: 16px/1.5 system-ui, sans-serif;
+  --line: #c9c7ba;
+  --green: #235449;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(1060px, 100% - 40px); margin: 0 auto; padding: 38px 0; }
+header { display: flex; justify-content: space-between; align-items: end; gap: 18px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.04; margin: 0; letter-spacing: -.05em; }
+h2 { font-size: 1.15rem; margin: 0 0 10px; }
+.board-label { display: grid; gap: 4px; font-size: .83rem; color: #4c5a51; }
+button, select { font: inherit; color: #202d28; background: #fffdf6; border: 1px solid #a9ada0; border-radius: 8px; }
+button { cursor: pointer; padding: 6px 11px; }
+select { padding: 8px 10px; width: 100%; }
+button:hover, button:focus-visible, select:focus-visible, .joystick:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) 350px; gap: 16px; margin-top: 18px; }
+.preview { min-height: 570px; display: grid; align-content: center; justify-items: center; gap: 14px; padding: 18px; background: #e8e4d8; border-radius: 16px; }
+.device { background: #28332f; padding: 12px; border-radius: 18px; box-shadow: 0 9px 20px #28332f33; line-height: 0; border: 1px solid #182521; }
+.device.passport { border-radius: 23px; padding: 14px; background: #26354b; }
+canvas { display: block; width: auto; max-width: 100%; height: min(510px, 65dvh); image-rendering: pixelated; background: #fff; cursor: pointer; }
+.passport canvas { width: min(312px, 66vw); height: auto; border-radius: 11px; }
+.display-state { min-height: 1.5em; font-size: .82rem; color: #46534b; }
+.controls { padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: #fbf8ef; }
+.controls p { margin: 0 0 12px; font-size: .91rem; }
+.joystick { user-select: none; touch-action: none; position: relative; display: grid; place-items: center; width: 182px; aspect-ratio: 1; border: 1px solid #81948a; border-radius: 50%; cursor: grab; background: radial-gradient(circle, #dde9e0 0 47%, #ccdcd2 48% 49%, #f5f5eb 50%); margin: 17px auto 8px; }
+.joystick:active { cursor: grabbing; }
+.joystick span { position: absolute; color: #365a4f; pointer-events: none; }
+.north { top: 3px; }.east { right: 8px; }.south { bottom: 3px; }.west { left: 8px; }
+.knob { width: 37px; aspect-ratio: 1; border-radius: 50%; background: #235449; box-shadow: 0 2px 5px #28332f44; }
+.readings { font: .85rem/1.4 ui-monospace, monospace; text-align: center; margin: 10px 0 16px; color: #365a4f; }
+.peer-controls, .key-controls { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.peer-controls { font-size: .8rem; }
+.peer-controls input { accent-color: var(--green); }
+.key-controls { margin-bottom: 10px; }
+.key-controls button { flex: 1; }
+.keyboard { color: #4c5a51; }
+.status-panel { margin: 18px 0 0; border-top: 1px solid var(--line); padding-top: 8px; }
+.status-panel div { display: flex; justify-content: space-between; align-items: baseline; padding: 5px 0; gap: 6px; font-size: .85rem; }
+dd { margin: 0; text-align: right; }
+.indicator { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; background: #a8aaa0; }
+#motor.active .indicator { background: #bd6519; box-shadow: 0 0 0 3px #d9934e45; }
+.error { color: #882a22; }
+@media (max-width: 720px) {
+  main { padding: 20px 0; width: calc(100% - 24px); }
+  .workspace { grid-template-columns: 1fr; }
+  .preview { min-height: 0; }
+  header { flex-wrap: wrap; }
+  canvas { height: min(440px, 54dvh); }
+}
+.app-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.app-nav a {
+  border-radius: 8px;
+  padding: 7px 12px;
+  color: var(--green);
+  text-decoration: none;
+}
+.app-nav a[aria-current="page"] { background: var(--green); color: #fff; }
+.app-nav a:hover, .app-nav a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
