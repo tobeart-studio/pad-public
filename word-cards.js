@@ -31,7 +31,7 @@ function readText(word, mode, field) {
 }
 
 function getWords() {
-  return Array.from({ length: 3 }, (_, word) => ({
+  return Array.from({ length: wasm.wordCount() }, (_, word) => ({
     id: readText(word, 0, 0),
     ipa: readText(word, 0, 1),
     zh: readText(word, 0, 2),
@@ -85,6 +85,9 @@ function audio() {
       case 10: sfx.chime(); break;
       case 11: sfx.win(); break;
       case 12: speak(words[amount].id); break;
+      case 13: sfx.note(amount); break;
+      case 14: sfx.drum(); break;
+      case 15: sfx.baa(); break;
     }
   }
 }

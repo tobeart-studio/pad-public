@@ -33,6 +33,15 @@ function noise(dur, f0, f1, { vol = 0.5, q = 1, type = 'bandpass', at = 0 } = {}
   s.connect(f); f.connect(g); g.connect(master); s.start(t);
 }
 export const sfx = {
+  note(midi) {
+    const frequency = 440 * 2 ** ((midi - 69) / 12);
+    tone(frequency, frequency, 0.24, { vol: 0.36, type: 'triangle', attack: 0.008 });
+  },
+  baa() { tone(520, 430, 0.55, { vol: 0.3, type: 'sawtooth', vib: 11, attack: 0.05 }); },
+  drum() {
+    tone(145, 59, 0.18, { vol: 0.48, attack: 0.006 });
+    noise(0.09, 1100, 240, { vol: 0.2 });
+  },
   click() { tone(2400, 1800, 0.04, { vol: 0.25, type: 'square' }); tone(2600, 2000, 0.04, { vol: 0.2, type: 'square', at: 0.07 }); },
   pop(n = 0) { tone(420 + n * 90, 760 + n * 90, 0.12, { vol: 0.4 }); },
   ping() { tone(1500, 1480, 0.5, { vol: 0.3 }); tone(1500, 1480, 0.4, { vol: 0.12, at: 0.22 }); },

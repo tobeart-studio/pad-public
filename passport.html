@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f0e7">
+  <title>英语单词卡 · AI Passport 模拟器</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="word-cards.css">
+  <link rel="stylesheet" href="passport.css">
+  <script type="module" src="passport.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>英语单词卡</h1>
+      <p class="board-profile">FoloToy AI Passport · <a href="./">切换到 E-Ink4 Plus 版</a></p>
+    </header>
+    <div class="workspace cards-workspace">
+      <section class="preview" aria-label="设备预览">
+        <div class="passport-body">
+          <canvas id="screen" width="240" height="320" aria-label="AI Passport 彩屏"></canvas>
+          <div class="side-keys" aria-label="机身右侧实体键">
+            <button type="button" data-key="0" aria-label="UP">▲<small>UP</small></button>
+            <button type="button" data-key="2" class="ok" aria-label="OK">●<small>OK</small></button>
+            <button type="button" data-key="1" aria-label="DOWN">▼<small>DOWN</small></button>
+          </div>
+        </div>
+        <output id="display-state" class="display-state">正在启动</output>
+        <p class="keyboard">键盘：<kbd>↑</kbd> <kbd>↓</kbd> 对应 UP / DOWN，<kbd>Enter</kbd> 或 <kbd>空格</kbd> 对应 OK，可以按住。</p>
+      </section>
+      <aside class="controls" aria-labelledby="controls-title">
+        <h2 id="controls-title">三键现在的含义</h2>
+        <dl class="status-panel legend-panel">
+          <div><dt>手势</dt><dd id="verb">—</dd></div>
+          <div><dt>▲ UP</dt><dd id="legend-0">—</dd></div>
+          <div><dt>● OK</dt><dd id="legend-2">—</dd></div>
+          <div><dt>▼ DOWN</dt><dd id="legend-1">—</dd></div>
+        </dl>
+        <p id="verb-note" class="verb-note"></p>
+        <fieldset id="settings" disabled>
+          <label>画风
+            <select id="style">
+              <option value="0">抖点 · Dither</option>
+              <option value="1">木刻 · Woodcut</option>
+              <option value="2">马克笔 · Marker</option>
+            </select>
+          </label>
+          <label>放大
+            <select id="zoom">
+              <option value="1">1× 实际像素</option>
+              <option value="2" selected>2×</option>
+              <option value="3">3×</option>
+            </select>
+          </label>
+          <div class="audio-controls">
+            <label><input id="mute" type="checkbox"> 静音</label>
+            <button type="button" id="clear-stamps">清空印章</button>
+          </div>
+        </fieldset>
+        <h2>本词调色板</h2>
+        <div id="swatches" class="swatches" aria-label="当前单词的 16 色调色板"></div>
+        <dl class="status-panel">
+          <div><dt>屏幕</dt><dd>240 × 320 · 16 色索引 → RGB565</dd></div>
+          <div><dt>帧缓冲</dt><dd>38.4 KB（4 位 / 像素）</dd></div>
+          <div><dt>已绘制帧 · 单帧耗时</dt><dd id="frames">—</dd></div>
+        </dl>
+        <p id="error" class="error" role="alert" hidden></p>
+      </aside>
+    </div>
+    <section class="booklet" aria-labelledby="booklet-title">
+      <h2 id="booklet-title">整本册子</h2>
+      <p>每个词 5 页：封面和 4 种玩法。点任意一格直接翻到那一页；实心圆点表示已盖章。</p>
+      <div id="pages" class="pages"></div>
+    </section>
+  </main>
+</body>
+</html>

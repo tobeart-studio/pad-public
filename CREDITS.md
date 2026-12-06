@@ -32,3 +32,8 @@ the included SIL Open Font License. IPA glyphs use DejaVu Sans. Chinese glyphs
 use Droid Sans Fallback, copyright © 2006–2010 Google Corp., under the Apache
 License 2.0. Both notices are included with the app. WebAudio synthesis and
 browser pronunciation are carried over to the Web simulator.
+
+Glyphs added later with `tools/add-glyphs.py`, including those in
+`glyphs-passport.inc`, come from WenQuanYi Micro Hei, which derives from Droid
+Sans Fallback and is offered under the Apache License 2.0 or GPLv3 with a font
+embedding exception.
