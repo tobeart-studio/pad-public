@@ -5,6 +5,8 @@ import {
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
+const tester = params.get("mode") !== "diagnostics";
+document.body.dataset.view = tester ? "tester" : "diagnostics";
 const passport = params.get("board") === "passport";
 const profile = passport ? "ai-passport" : "e-ink4-plus";
 const reportKey = `pad:pronunciation:last-round:${profile}`;
@@ -20,7 +22,9 @@ const random = $("random");
 let engine, words, index = 0, microphone, active, round, session, busy = false, nextTimer;
 let orderIndex = 0, generation = 0, report, localCollector = false;
 document.body.dataset.board = passport ? "passport" : "eink";
-document.querySelectorAll("nav a")[passport ? 1 : 0].setAttribute("aria-current", "page");
+const boardLinks = document.querySelectorAll("nav a");
+boardLinks[passport ? 1 : 0].setAttribute("aria-current", "page");
+if (!tester) boardLinks.forEach(link => { link.search += "&mode=diagnostics"; });
 
 function updateControls() {
   selector.disabled = $("prev").disabled = $("next").disabled = Boolean(round);
@@ -31,7 +35,7 @@ function updateControls() {
   $("session").disabled = Boolean(round || active || busy);
   $("save-round-audio").disabled = Boolean(round);
   $("record-pack").disabled = Boolean(round && !round.recordings) || (!round && (busy || Boolean(active)));
-  $("record-pack").textContent = round?.recordings ? "提前结束并下载已测部分" : "录制整份评测包（30 词）";
+  $("record-pack").textContent = round?.recordings ? "提前结束" : "开始测试";
 
   manual.textContent = passport ? "按住跟读" : active ? "结束录音" : "开始录音";
   random.textContent = round ? "结束随机连读" : "开始随机连读";
@@ -44,12 +48,14 @@ function showWord(next) {
   $("target").textContent = word.text;
   $("ipa").textContent = `/${word.ipa}/`;
   $("meaning").textContent = word.zh;
-  $("position").textContent = round
+  $("position").textContent = tester ? `第 ${orderIndex + 1} / ${words.length} 词` : round
     ? `随机连读 · ${orderIndex + 1} / ${words.length}` : `${index + 1} / ${words.length}`;
   table.hidden = true;
-  status.textContent = round ? "等待词卡就绪…" : "就绪";
-  params.set("word", word.text);
-  history.replaceState(null, "", `?${params}`);
+  status.textContent = round ? "准备中…" : tester ? "允许麦克风，按提示依次读词，完成后自动下载。" : "就绪";
+  if (!tester) {
+    params.set("word", word.text);
+    history.replaceState(null, "", `?${params}`);
+  }
 }
 
 function display(result) {
@@ -192,7 +198,13 @@ function endRound(state, reason, keepalive = false) {
     if (link.href) URL.revokeObjectURL(link.href);
     link.href = URL.createObjectURL(testPack(current, recordings));
     link.download = `pad-test-${current.id}.zip`;
-    link.textContent = `下载评测包（${current.attempts.length} / ${current.order.length} 词）`;
+    link.textContent = tester ? "下载评测包" : `下载评测包（${current.attempts.length} / ${current.order.length} 词）`;
+    if (tester) {
+      document.body.dataset.phase = "done";
+      $("title").textContent = state === "completed" ? "测试完成" : "测试已结束";
+      const recorded = current.attempts.filter(take => take.audioStatus === "complete").length;
+      status.textContent = `已测 ${current.attempts.length} 词，录到 ${recorded} 条。请将 ZIP 发给测试负责人。`;
+    }
     link.hidden = false;
     link.click();
   }
@@ -302,7 +314,7 @@ function consume(pcm) {
   if (!active) return;
   if (active.timing.firstPcm === undefined) active.timing.firstPcm = performance.now() - active.ready;
   const state = engine.captureFeed(pcm);
-  if (state === 2) status.textContent = "正在听…";
+  if (state === 2 && status.textContent !== "正在录音…") status.textContent = "正在录音…";
   if (state === 3) finish();
 }
 
@@ -314,7 +326,10 @@ function finish(reason) {
   if (reason !== undefined) engine.captureStop(reason);
   const captured = engine.captureResult();
   take.timing.end = performance.now() - take.ready;
-  if (captured && captured.stopReason !== 4) display(captured.result);
+  if (captured && captured.stopReason !== 4) {
+    if (tester) status.textContent = captured.pcm.length ? "已录制" : "未录到声音";
+    else display(captured.result);
+  }
   else status.textContent = "已取消";
   const entry = save(take, captured?.stopReason === 4 ? null : captured, endReasons[captured?.stopReason ?? reason ?? 4]);
   if (!round && !session) closeMic();
@@ -345,7 +360,7 @@ function finish(reason) {
   if (++orderIndex === words.length) {
     endRound("completed", "all_words");
     closeMic();
-    status.textContent += " · 本轮完成";
+    if (!tester) status.textContent += " · 本轮完成";
     updateControls();
   } else {
     renderReport(current);
@@ -359,8 +374,9 @@ function finish(reason) {
 function stopRound(reason = "manual", keepalive = false) {
   ++generation;
   clearTimeout(nextTimer);
-  endRound(reason === "manual" ? "stopped" : "interrupted", reason, keepalive);
   finish(4);
+  endRound(reason === "manual" ? "stopped" : "interrupted", reason, keepalive);
+  if (tester && document.body.dataset.phase !== "done") document.body.dataset.phase = "ready";
   closeMic();
   busy = false;
   updateControls();
@@ -372,9 +388,11 @@ async function arm(automatic) {
   const initiated = performance.now();
   busy = true;
   updateControls();
-  status.textContent = "正在连接麦克风…";
+  status.textContent = microphone ? "准备中…" : "请允许浏览器使用麦克风…";
   try {
     const mic = await openMic();
+    if (id !== generation) return;
+    if (tester) document.body.dataset.phase = "reading";
     // Paint the selected word before accepting any PCM for it.
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     if (id !== generation || (automatic && !round)) return;
@@ -396,7 +414,7 @@ async function arm(automatic) {
       closeMic();
       status.textContent = "麦克风音频中断";
     }, 7500);
-    status.textContent = "可以读了";
+    status.textContent = tester ? "请读出这个词" : "可以读了";
   } catch (error) {
     if (id === generation) {
       stopRound("input_error");
@@ -465,13 +483,14 @@ async function mount() {
     manual.addEventListener("pointerup", releaseManual);
     manual.addEventListener("pointercancel", () => { if (!round) stopRound(); });
     window.addEventListener("keydown", event => {
+      if (tester) return;
       if (event.repeat || round || event.target.closest("button:not(#assess), input, select, summary, a")) return;
       if (event.key === "Enter") { event.preventDefault(); void arm(false); }
       if (event.key === "ArrowUp" || event.key === "ArrowDown") {
         event.preventDefault(); change(index + (event.key === "ArrowUp" ? -1 : 1));
       }
     });
-    window.addEventListener("keyup", event => { if (event.key === "Enter" && !round && (active || busy)) releaseManual(); });
+    window.addEventListener("keyup", event => { if (!tester && event.key === "Enter" && !round && (active || busy)) releaseManual(); });
   } else {
     manual.addEventListener("click", () => active ? finish(0) : void arm(false));
   }
@@ -499,7 +518,7 @@ async function mount() {
   function toggleRound(withPack) {
     if (round) {
       stopRound();
-      status.textContent = "连读已结束";
+      if (!tester || document.body.dataset.phase !== "done") status.textContent = "连读已结束";
     } else {
       startRound(withPack);
     }
@@ -556,11 +575,11 @@ async function mount() {
     }
   });
   window.addEventListener("pagehide", () => stopRound("page_closed", true));
-  window.addEventListener("blur", () => { if (passport && !round && (active || busy)) releaseManual(); });
+  window.addEventListener("blur", () => { if (!tester && passport && !round && (active || busy)) releaseManual(); });
   showWord(Math.max(0, words.findIndex(w => w.text === params.get("word"))));
   try {
     const saved = JSON.parse(localStorage.getItem(reportKey));
-    if (saved?.schemaVersion === 1 && saved.profile === profile) {
+    if (!tester && saved?.schemaVersion === 1 && saved.profile === profile) {
       renderReport(saved);
       report = saved;
       $("round-storage").textContent = "已载入此浏览器最近一轮的联测日志";
