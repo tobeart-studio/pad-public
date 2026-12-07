@@ -1,0 +1,483 @@
+{
+  "schema_version": 1,
+  "lesson_id": "en_practice_l001",
+  "language": "en",
+  "reference_accent": "en-GB",
+  "phone_set_id": "en_arpa40_v1",
+  "frontend_id": "lite_mel32_v1",
+  "note": "Stable IDs for the thirty-word practice pack. Variants share the en_arpa40_v1 phone set.",
+  "words": [
+    {
+      "word_id": 0,
+      "text": "dolphin",
+      "ipa": "ˈdɒlfɪn",
+      "variants": [
+        "D AA L F IH N",
+        "D AO L F IH N",
+        "D AA L F AH N"
+      ],
+      "rivals": [
+        "dolphins",
+        "coffin",
+        "dolly",
+        "often",
+        "muffin",
+        "golden"
+      ],
+      "zh": "海豚"
+    },
+    {
+      "word_id": 1,
+      "text": "owl",
+      "ipa": "aʊl",
+      "variants": [
+        "AW L",
+        "AW AH L"
+      ],
+      "rivals": [
+        "owls",
+        "howl",
+        "all",
+        "our",
+        "oil",
+        "out",
+        "how"
+      ],
+      "zh": "猫头鹰"
+    },
+    {
+      "word_id": 2,
+      "text": "whale",
+      "ipa": "weɪl",
+      "variants": [
+        "W EY L",
+        "HH W EY L"
+      ],
+      "rivals": [
+        "whales",
+        "well",
+        "wall",
+        "way",
+        "while",
+        "veil",
+        "wheel"
+      ],
+      "zh": "鲸"
+    },
+    {
+      "word_id": 3,
+      "text": "apple",
+      "ipa": "ˈæpəl",
+      "variants": [
+        "AE P AH L"
+      ],
+      "rivals": [
+        "apples",
+        "ample",
+        "happy",
+        "april",
+        "couple",
+        "at"
+      ],
+      "zh": "苹果"
+    },
+    {
+      "word_id": 4,
+      "text": "pencil",
+      "ipa": "ˈpensəl",
+      "variants": [
+        "P EH N S AH L",
+        "P EH N S IH L"
+      ],
+      "rivals": [
+        "pencils",
+        "pension",
+        "pen",
+        "council",
+        "cancel",
+        "pistol"
+      ],
+      "zh": "铅笔"
+    },
+    {
+      "word_id": 5,
+      "text": "kite",
+      "ipa": "kaɪt",
+      "variants": [
+        "K AY T"
+      ],
+      "rivals": [
+        "kites",
+        "kit",
+        "cat",
+        "cut",
+        "coat",
+        "kind",
+        "quite",
+        "tight",
+        "kate"
+      ],
+      "zh": "风筝"
+    },
+    {
+      "word_id": 6,
+      "text": "play",
+      "ipa": "pleɪ",
+      "variants": [
+        "P L EY"
+      ],
+      "rivals": [
+        "pray",
+        "pay",
+        "lay",
+        "plate",
+        "played",
+        "plain",
+        "clay",
+        "ply"
+      ],
+      "zh": "玩"
+    },
+    {
+      "word_id": 7,
+      "text": "music",
+      "ipa": "ˈmjuːzɪk",
+      "variants": [
+        "M Y UW Z IH K"
+      ],
+      "rivals": [
+        "musical",
+        "musing",
+        "magic",
+        "muse",
+        "museum",
+        "physic"
+      ],
+      "zh": "音乐"
+    },
+    {
+      "word_id": 8,
+      "text": "handsome",
+      "ipa": "ˈhænsəm",
+      "variants": [
+        "HH AE N S AH M",
+        "HH AE N D S AH M"
+      ],
+      "rivals": [
+        "hands",
+        "handsomely",
+        "ransom",
+        "hansom",
+        "random",
+        "awesome",
+        "and some"
+      ],
+      "zh": "英俊的"
+    },
+    {
+      "word_id": 9,
+      "text": "sheep",
+      "ipa": "ʃiːp",
+      "variants": [
+        "SH IY P"
+      ],
+      "rivals": [
+        "ship",
+        "sheet",
+        "cheap",
+        "sleep",
+        "she",
+        "shape",
+        "seep",
+        "shop"
+      ],
+      "zh": "绵羊"
+    },
+    {
+      "word_id": 10,
+      "text": "cat",
+      "ipa": "kæt",
+      "zh": "猫",
+      "variants": [
+        "K AE T"
+      ],
+      "rivals": [
+        "cap",
+        "bat",
+        "cut"
+      ]
+    },
+    {
+      "word_id": 11,
+      "text": "dog",
+      "ipa": "dɒɡ",
+      "zh": "狗",
+      "variants": [
+        "D AA G",
+        "D AO G"
+      ],
+      "rivals": [
+        "dock",
+        "dig",
+        "log"
+      ]
+    },
+    {
+      "word_id": 12,
+      "text": "bird",
+      "ipa": "bɜːd",
+      "zh": "鸟",
+      "variants": [
+        "B ER D"
+      ],
+      "rivals": [
+        "bed",
+        "bud",
+        "burp"
+      ]
+    },
+    {
+      "word_id": 13,
+      "text": "fish",
+      "ipa": "fɪʃ",
+      "zh": "鱼",
+      "variants": [
+        "F IH SH"
+      ],
+      "rivals": [
+        "fit",
+        "dish",
+        "wish"
+      ]
+    },
+    {
+      "word_id": 14,
+      "text": "book",
+      "ipa": "bʊk",
+      "zh": "书",
+      "variants": [
+        "B UH K"
+      ],
+      "rivals": [
+        "buck",
+        "boot",
+        "look"
+      ]
+    },
+    {
+      "word_id": 15,
+      "text": "pen",
+      "ipa": "pen",
+      "zh": "笔",
+      "variants": [
+        "P EH N"
+      ],
+      "rivals": [
+        "pin",
+        "pan",
+        "ten"
+      ]
+    },
+    {
+      "word_id": 16,
+      "text": "cup",
+      "ipa": "kʌp",
+      "zh": "杯子",
+      "variants": [
+        "K AH P"
+      ],
+      "rivals": [
+        "cap",
+        "cut",
+        "pup"
+      ]
+    },
+    {
+      "word_id": 17,
+      "text": "bed",
+      "ipa": "bed",
+      "zh": "床",
+      "variants": [
+        "B EH D"
+      ],
+      "rivals": [
+        "bad",
+        "bet",
+        "red"
+      ]
+    },
+    {
+      "word_id": 18,
+      "text": "sun",
+      "ipa": "sʌn",
+      "zh": "太阳",
+      "variants": [
+        "S AH N"
+      ],
+      "rivals": [
+        "sin",
+        "fun",
+        "sum"
+      ]
+    },
+    {
+      "word_id": 19,
+      "text": "moon",
+      "ipa": "muːn",
+      "zh": "月亮",
+      "variants": [
+        "M UW N"
+      ],
+      "rivals": [
+        "mood",
+        "move",
+        "noon"
+      ]
+    },
+    {
+      "word_id": 20,
+      "text": "star",
+      "ipa": "stɑː",
+      "zh": "星星",
+      "variants": [
+        "S T AA",
+        "S T AA R"
+      ],
+      "rivals": [
+        "start",
+        "scar",
+        "stir"
+      ]
+    },
+    {
+      "word_id": 21,
+      "text": "rain",
+      "ipa": "reɪn",
+      "zh": "雨",
+      "variants": [
+        "R EY N"
+      ],
+      "rivals": [
+        "train",
+        "ran",
+        "ray"
+      ]
+    },
+    {
+      "word_id": 22,
+      "text": "tree",
+      "ipa": "triː",
+      "zh": "树",
+      "variants": [
+        "T R IY"
+      ],
+      "rivals": [
+        "three",
+        "free",
+        "try"
+      ]
+    },
+    {
+      "word_id": 23,
+      "text": "ball",
+      "ipa": "bɔːl",
+      "zh": "球",
+      "variants": [
+        "B AO L",
+        "B AA L"
+      ],
+      "rivals": [
+        "bell",
+        "call",
+        "bowl"
+      ]
+    },
+    {
+      "word_id": 24,
+      "text": "hat",
+      "ipa": "hæt",
+      "zh": "帽子",
+      "variants": [
+        "HH AE T"
+      ],
+      "rivals": [
+        "hot",
+        "cat",
+        "ham"
+      ]
+    },
+    {
+      "word_id": 25,
+      "text": "shoe",
+      "ipa": "ʃuː",
+      "zh": "鞋",
+      "variants": [
+        "SH UW"
+      ],
+      "rivals": [
+        "she",
+        "show",
+        "chew"
+      ]
+    },
+    {
+      "word_id": 26,
+      "text": "milk",
+      "ipa": "mɪlk",
+      "zh": "牛奶",
+      "variants": [
+        "M IH L K"
+      ],
+      "rivals": [
+        "mill",
+        "silk",
+        "milks"
+      ]
+    },
+    {
+      "word_id": 27,
+      "text": "water",
+      "ipa": "ˈwɔːtə",
+      "zh": "水",
+      "variants": [
+        "W AO T AH",
+        "W AO T ER",
+        "W AA T ER",
+        "W AO D ER"
+      ],
+      "rivals": [
+        "waiter",
+        "wetter",
+        "walker"
+      ]
+    },
+    {
+      "word_id": 28,
+      "text": "banana",
+      "ipa": "bəˈnɑːnə",
+      "zh": "香蕉",
+      "variants": [
+        "B AH N AA N AH",
+        "B AH N AE N AH"
+      ],
+      "rivals": [
+        "bananas",
+        "bandana"
+      ]
+    },
+    {
+      "word_id": 29,
+      "text": "bread",
+      "ipa": "bred",
+      "zh": "面包",
+      "variants": [
+        "B R EH D"
+      ],
+      "rivals": [
+        "red",
+        "breadth",
+        "brad"
+      ]
+    }
+  ]
+}

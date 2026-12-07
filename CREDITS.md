@@ -37,3 +37,7 @@ Glyphs added later with `tools/add-glyphs.py`, including those in
 `glyphs-passport.inc`, come from WenQuanYi Micro Hei, which derives from Droid
 Sans Fallback and is offered under the Apache License 2.0 or GPLv3 with a font
 embedding exception.
+
+## Pronunciation model
+
+The PAD lite_v1 phoneme model was trained on [LibriSpeech](https://www.openslr.org/12/) (Panayotov et al., 2015) using [LibriSpeech Alignments](https://zenodo.org/record/2619474) (Lugosch et al., 2019). The derived weights are distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
