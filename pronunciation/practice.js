@@ -101,6 +101,14 @@ function summarize(attempts) {
 
 function renderReport(current) {
   const {completed, passed, retry, uncertain, streak, best, score, passRate} = current.summary;
+  if (tester) {
+    $("tester-progress").max = current.order.length;
+    $("tester-progress").value = completed;
+    $("tester-count").textContent = `${completed} / ${current.order.length}`;
+    $("tester-passed").textContent = `${passed} 词`;
+    const points = current.attempts.reduce((sum, take) => sum + (take.result.practiceScore ?? 0), 0);
+    $("tester-score").textContent = completed ? `${points} / ${completed * 100}` : "0";
+  }
   const latest = current.attempts.at(-1);
   const live = round?.report === current;
   $("round-report").hidden = false;
@@ -203,7 +211,7 @@ function endRound(state, reason, keepalive = false) {
       document.body.dataset.phase = "done";
       $("title").textContent = state === "completed" ? "测试完成" : "测试已结束";
       const recorded = current.attempts.filter(take => take.audioStatus === "complete").length;
-      status.textContent = `已测 ${current.attempts.length} 词，录到 ${recorded} 条。请将 ZIP 发给测试负责人。`;
+      status.textContent = `已录到 ${recorded} 条，请将 ZIP 发给测试负责人。`;
     }
     link.hidden = false;
     link.click();

@@ -61,6 +61,13 @@ body[data-view="tester"] {
 [data-view="tester"] h1 { font-size: clamp(1.9rem, 7vw, 2.6rem); line-height: 1.25; letter-spacing: -.04em; margin: 0; }
 [data-view="tester"] #status { color: #4d6157; margin: 1rem 0 1.8rem; line-height: 1.7; }
 [data-view="tester"] .tester { margin: 0; }
+#tester-summary { display: none; }
+[data-view="tester"]:is([data-phase="reading"], [data-phase="done"]) #tester-summary {
+  display: block; margin: 1rem 0 1.6rem;
+}
+.tester-totals { display: grid; grid-template-columns: 1fr 1fr minmax(max-content, 1fr); gap: .35rem; font-size: .82rem; color: #51665b; }
+.tester-totals strong { display: block; color: var(--ink); font-size: 1rem; font-variant-numeric: tabular-nums; }
+#tester-progress { display: block; width: 100%; height: .5rem; margin-top: .7rem; accent-color: var(--green); }
 [data-view="tester"] .word { border: 0; background: transparent; color: var(--ink); padding: 0; margin: 0; }
 [data-view="tester"] #position { font-size: .92rem; font-variant-numeric: tabular-nums; color: #51665b; }
 [data-view="tester"] #target { margin: .35em 0 .2em; font: 600 clamp(2.5rem, 12vw, 4.8rem)/1.12 Georgia, serif; letter-spacing: -.04em; }

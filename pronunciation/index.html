@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>30 词朗读测试</title>
-  <link rel="stylesheet" href="practice.css?v=2">
-  <script type="module" src="practice.js?v=2"></script>
+  <link rel="stylesheet" href="practice.css?v=3">
+  <script type="module" src="practice.js?v=3"></script>
 </head>
 <body data-view="tester" data-phase="ready">
   <main>
@@ -22,6 +22,14 @@
         <label>单词 <select id="word"></select></label>
         <button id="next" type="button" aria-label="下一词">→</button>
       </div>
+      <section id="tester-summary" aria-label="本轮成绩">
+        <div class="tester-totals">
+          <span>已完成 <strong id="tester-count"></strong></span>
+          <span>累计合格 <strong id="tester-passed"></strong></span>
+          <span>累计得分 <strong id="tester-score"></strong></span>
+        </div>
+        <progress id="tester-progress" aria-label="已完成词数" value="0"></progress>
+      </section>
       <section class="word" aria-label="跟读词卡">
         <p id="position"></p>
         <h2 id="target"></h2>
