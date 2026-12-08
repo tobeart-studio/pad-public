@@ -39,7 +39,7 @@
       </section>
       <p id="instruction" class="operator"></p>
       <output id="status" aria-live="polite">正在加载…</output>
-      <p class="tester" id="offline-state" role="status"></p>
+      <p class="tester"><span id="offline-state" role="status"></span> · <small id="scoring-version"></small></p>
       <p class="tester" id="backup-state" role="status"></p>
       <section class="tester">
         <button id="record-pack" type="button">开始测试</button>
@@ -66,12 +66,12 @@
         <p id="round-latest" aria-live="polite"></p>
         <dl class="round-metrics">
           <div><dt id="round-score-label">当前得分</dt><dd id="round-score">—</dd></div>
-          <div><dt id="round-rate-label">当前正确率</dt><dd id="round-rate">—</dd></div>
+          <div><dt id="round-rate-label">已判定词合格率</dt><dd id="round-rate">—</dd></div>
           <div><dt>当前连对</dt><dd id="round-streak">0 次</dd></div>
           <div><dt>最长连对</dt><dd id="round-best">0 次</dd></div>
         </dl>
         <p id="round-breakdown"></p>
-        <p class="round-note">正确率按合格词数 ÷ 已评词数计算。平均分按有分题数计算。</p>
+        <p class="round-note">合格率和平均分只计算有分的词。未能确定的录音照常保存。</p>
         <p id="round-storage" class="round-note" role="status"></p>
         <p id="round-audio-status" class="round-note" role="status"></p>
       </section>

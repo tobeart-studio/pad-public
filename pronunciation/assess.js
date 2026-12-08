@@ -161,7 +161,10 @@ export async function loadEngine() {
       }
       return endpoint;
     },
-    end: () => readResult(tpe.end()),
+    end(truncated = false) {
+      if (truncated) tpe.noteTruncated?.();
+      return readResult(tpe.end());
+    },
     arm: (word, automatic) => tpe.captureArm(word, automatic),
     captureFeed(pcm) {
       writePcm(pcm);

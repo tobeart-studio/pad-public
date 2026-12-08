@@ -1,0 +1,154 @@
+all AO L
+ample AE M P AH L
+animal AE N AH M AH L
+animate AE N AH M AH T
+animate(2) AE N AH M EY T
+annual AE N Y UW AH L
+apple AE P AH L
+april EY P R AH L
+back B AE K
+bad B AE D
+ball B AO L
+banana B AH N AE N AH
+bananas B AH N AE N AH Z
+bandana B AE N D AE N AH
+bed B EH D
+bell B EH L
+bet B EH T
+bicycle B AY S IH K AH L
+bird B ER D
+birth B ER TH
+book B UH K
+boot B UW T
+bowl B OW L
+brad B R AE D
+bread B R EH D
+cable K EY B AH L
+cap K AE P
+carrot K AE R AH T
+carrot(2) K EH R AH T
+carry K AE R IY
+carry(2) K EH R IY
+cat K AE T
+cheap CH IY P
+chew CH UW
+coffin K AO F IH N
+commuter K AH M Y UW T ER
+compute K AH M P Y UW T
+computer K AH M P Y UW T ER
+cup K AH P
+cut K AH T
+cycle S AY K AH L
+dig D IH G
+dinar D IH N AA R
+diner D AY N ER
+dinosaur D AY N AH S AO R
+dish D IH SH
+dock D AA K
+dog D AO G
+dolly D AA L IY
+dolphin D AA L F AH N
+donkey D AA NG K IY
+donkey(2) D AO NG K IY
+elegant EH L AH G AH N T
+element EH L AH M AH N T
+elephant EH L AH F AH N T
+fella F EH L AH
+fish F IH SH
+fist F IH S T
+garden G AA R D AH N
+golden G OW L D AH N
+guard G AA R D
+habit HH AE B AH T
+hallway HH AO L W EY
+ham HH AE M
+hamster HH AE M S T ER
+hand HH AE N D
+handsome HH AE N S AH M
+hat HH AE T
+holiday HH AA L AH D EY
+holiday(2) HH AA L IH D EY
+hollow HH AA L OW
+hot HH AA T
+howl HH AW L
+icicle AY S IH K AH L
+kanga K AE NG G AH
+kangaroo K AE NG G ER UW
+kangaroos K AE NG G ER UW Z
+kit K IH T
+kite K AY T
+lane L EY N
+lemon L EH M AH N
+lesson L EH S AH N
+melon M EH L AH N
+milk M IH L K
+mill M IH L
+money M AH N IY
+monkey M AH NG K IY
+mood M UW D
+moon M UW N
+music M Y UW Z IH K
+musical M Y UW Z IH K AH L
+musing M Y UW Z IH NG
+noon N UW N
+owl AW L
+pan P AE N
+panda P AE N D AH
+panther P AE N TH ER
+parrot P EH R AH T
+pay P EY
+pen P EH N
+pencil P EH N S AH L
+pension P EH N SH AH N
+pin P IH N
+play P L EY
+pot P AA T
+potato P AH T EY T OW
+pray P R EY
+rabbit R AE B AH T
+rabbit(2) R AE B IH T
+rain R EY N
+ran R AE N
+rapid R AE P AH D
+rapid(2) R AE P IH D
+red R EH D
+scar S K AA R
+seep S IY P
+she SH IY
+sheep SH IY P
+sheet SH IY T
+ship SH IH P
+shoe SH UW
+silk S IH L K
+soon S UW N
+stable S T EY B AH L
+star S T AA R
+stay S T EY
+subset S AH B S EH T
+sum S AH M
+sun S AH N
+sunset S AH N S EH T
+table T EY B AH L
+tea T IY
+three TH R IY
+tiger T AY G ER
+tighter T AY T ER
+timer T AY M ER
+tomato T AH M EY T OW
+tomato(2) T AH M AA T OW
+tomorrow T AH M AA R OW
+tomorrow(2) T UW M AA R OW
+tree T R IY
+umbrella AH M B R EH L AH
+umbrellas AH M B R EH L AH Z
+waiter W EY T ER
+walker W AO K ER
+wall W AO L
+water W AO T ER
+well W EH L
+whale W EY L
+whale(2) HH W EY L
+widow W IH D OW
+window W IH N D OW
+windy W IH N D IY
+windy(2) W AY N D IY

@@ -1,3 +1,4 @@
+import { loadLexical, reviewWord } from "./lexical.mjs";
 import { testPack } from "./test-pack.js";
 import { checkpoint, forgetRound, openRoundStore, savedAudio, savedReports } from "./round-store.js";
 import {
@@ -13,7 +14,7 @@ const profile = passport ? "ai-passport" : "e-ink4-plus";
 const reportKey = `pad:pronunciation:last-round:${profile}`;
 const verdicts = ["合格", "明显偏差", "未能确定"];
 const decisions = ["PASS", "RETRY", "UNCERTAIN"];
-const reasons = ["none", "audio_quality", "word_margin", "confirmed_edit", "vowel", "consonant", "pass"];
+const reasons = ["none", "audio_quality", "word_margin", "confirmed_edit", "vowel", "consonant", "pass", "whole_word_match", "competing_word"];
 const endReasons = ["manual", "endpoint", "no_speech", "limit", "cancelled", "input_error"];
 const errors = ["", "替换", "漏读", "多读", "证据不足"];
 const table = $("evidence");
@@ -21,7 +22,7 @@ const status = $("status");
 const selector = $("word");
 const manual = $("assess");
 const random = $("random");
-let engine, words, index = 0, microphone, active, round, session, busy = false, nextTimer;
+let engine, recognize, words, index = 0, microphone, active, round, session, busy = false, nextTimer;
 let orderIndex = 0, generation = 0, report, localCollector = false;
 let db, lessonId, scoringVersion;
 document.body.dataset.board = passport ? "passport" : "eink";
@@ -58,6 +59,16 @@ function showWord(next) {
   if (!tester) {
     params.set("word", word.text);
     history.replaceState(null, "", `?${params}`);
+  }
+}
+
+function gradeRecording(word, pcm, result) {
+  if (result.qualityFlags || !result.phones.length) return result;
+  try {
+    return reviewWord(word, result, recognize(pcm));
+  } catch (error) {
+    console.error("整词识别未完成", error);
+    return {...result, lexicalStatus: "unavailable", phonemeDecision: result.decision};
   }
 }
 
@@ -100,7 +111,7 @@ function summarize(attempts) {
   const completed = attempts.length;
   const average = (total, count) => count ? Math.round(total * 10 / count) / 10 : null;
   return {completed, passed, retry, uncertain, streak, best, scored, score: average(points, scored),
-    passRate: average(passed * 100, completed)};
+    passRate: average(passed * 100, completed), gradedPassRate: average(passed * 100, passed + retry)};
 }
 
 function takeText(take) {
@@ -111,14 +122,15 @@ function takeText(take) {
 }
 
 function renderReport(current) {
-  const {completed, passed, retry, uncertain, streak, best, score, passRate} = current.summary;
+  const {completed, passed, retry, uncertain, streak, best, score} = current.summary;
+  const gradedRate = passed + retry ? Math.round(1000 * passed / (passed + retry)) / 10 : null;
   if (tester) {
     $("tester-progress").max = current.order.length;
     $("tester-progress").value = completed;
     $("tester-count").textContent = `${completed} / ${current.order.length}`;
     $("tester-passed").textContent = `${passed} 词`;
     $("tester-score").textContent = score === null ? "—" : `${score} 分`;
-    $("tester-scored").textContent = `${current.summary.scored} 词有分`;
+    $("tester-scored").textContent = `${current.summary.scored} 词有分 · ${uncertain} 词未判定`;
     const last = current.attempts.at(-1);
     $("tester-latest").textContent = last ? `上一词 ${takeText(last)}` : "首词待评";
     const details = $("tester-details");
@@ -140,9 +152,9 @@ function renderReport(current) {
     ? `刚读完 ${latest.target} · ${latest.result.practiceScore === null ? "无练习分" : `${latest.result.practiceScore} / 100`} · ${verdicts[latest.result.decision]}`
     : live ? "首词待评" : "没有已评单词";
   $("round-score-label").textContent = live ? "当前得分" : "最终得分";
-  $("round-rate-label").textContent = live ? "当前正确率" : "最终正确率";
+  $("round-rate-label").textContent = "已判定词合格率";
   $("round-score").textContent = score === null ? "—" : `${score} / 100`;
-  $("round-rate").textContent = passRate === null ? "—" : `${passRate}%`;
+  $("round-rate").textContent = gradedRate === null ? "—" : `${gradedRate}%`;
   $("round-streak").textContent = `${streak} 次`;
   $("round-best").textContent = `${best} 次`;
   $("round-breakdown").textContent = `合格 ${passed} · 明显偏差 ${retry} · 未能确定 ${uncertain}`;
@@ -396,6 +408,7 @@ function finish(reason) {
   const captured = engine.captureResult();
   take.timing.end = performance.now() - take.ready;
   if (captured && captured.stopReason !== 4) {
+    captured.result = gradeRecording(words[take.index], captured.pcm, captured.result);
     if (tester) status.textContent = captured.pcm.length ? "已录制" : "未录到声音";
     else display(captured.result);
   }
@@ -511,7 +524,15 @@ async function mount() {
     && response.headers.get("X-PAD-Local-Collector") === "1";
   $("save-round-audio").closest("label").hidden = !localCollector;
   ({words, lesson_id: lessonId, scoring_version: scoringVersion} = await response.json());
-  engine = await loadEngine();
+  const fingerprint = fetch("lexical.sha256").then(async response => {
+    if (!response.ok) throw new Error("整词识别版本加载失败");
+    return (await response.text()).trim();
+  });
+  const [phonemes, lexical, digest] = await Promise.all([loadEngine(), loadLexical(words), fingerprint]);
+  engine = phonemes;
+  recognize = lexical;
+  engine.assets.lexicalSha256 = digest;
+  $("scoring-version").textContent = "评分 " + scoringVersion;
   if (engine.capability !== "phoneme_assessment") throw new Error("缺少离线音素模型");
   if (tester) {
     try { db = await openRoundStore(); await showBackups(); }
@@ -626,9 +647,9 @@ async function mount() {
       if (id !== generation) return;
       if (engine.begin(words[index].word_id)) throw new Error("课包无法评测该词");
       engine.feed(pcm);
-      const result = engine.end();
+      const result = engine.end(pcm.length >= 4 * 16000);
       if (!result) throw new Error("评价引擎未返回结果");
-      display(result);
+      display(gradeRecording(words[index], pcm, result));
     } catch (error) {
       engine.cancel();
       if (id === generation) status.textContent = `无法评测文件 · ${error.message}`;

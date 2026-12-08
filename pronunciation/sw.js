@@ -1,7 +1,9 @@
 // The build replaces the revision with a digest covering the entire offline bundle.
-const cacheName = "pad-pronunciation-" + new URL(self.registration.scope).pathname + "@bb41110ad74f02ba7a36";
+const cacheName = "pad-pronunciation-" + new URL(self.registration.scope).pathname + "@1ddc96c8e137aa54a375";
 const files = ["index.html", "practice.css", "practice.js", "round-store.js", "test-pack.js",
-  "assess.js", "audio.js", "lesson.json", "lesson.bin", "model.bin", "tpe.wasm"];
+  "assess.js", "audio.js", "lesson.json", "lesson.bin", "model.bin", "tpe.wasm", "lexical.mjs", "lexical.sha256",
+  ...["decoder.mjs", "soundswallower.web.wasm", "dict.txt", "feat_params.json", "noisedict.txt",
+      "mdef", "means", "variances", "sendump", "transition_matrices"].map(file => "lexical/" + file)];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(cacheName).then(cache =>
     cache.addAll(files.map(file => new Request(new URL(file, self.registration.scope), {cache: "reload"})))));
