@@ -88,4 +88,6 @@ body[data-view="tester"] {
 #tester-details li, #past-rounds li { padding: .3rem 0; }
 #past-rounds button, #past-rounds a { margin-left: .45rem; }
 #offline-state, #backup-state { color: #52665c; font-size: .84rem; }
+.version-info { margin: .4rem 0; color: #52665c; font-size: .84rem; overflow-wrap: anywhere; }
+.version-info span { display: block; }
 [data-phase="reading"] #offline-state, [hidden] { display: none !important; }

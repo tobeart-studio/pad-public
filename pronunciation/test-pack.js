@@ -52,7 +52,14 @@ function zip(files, created) {
 export function testPack(report, recordings) {
   const json = value => utf8.encode(JSON.stringify(value, null, 2) + '\n');
   const folder = 'round-' + report.id;
-  const files = [[folder + '.json', json(report)]];
+  // A restored round can predate engine versioning. Describe the recorded assets.
+  const note = [
+    report.engineVersion ? '算法内核 TPE ' + report.engineVersion : '算法内核版本未记录',
+    '评分规则 ' + (report.scoringVersion ?? '未记录'),
+    '内核 SHA-256 ' + (report.assets?.engineSha256 ?? '未记录'),
+    '整词识别 SHA-256 ' + (report.assets?.lexicalSha256 ?? '未记录'),
+  ].join('\n') + '\n';
+  const files = [[folder + '.json', json(report)], ['VERSION.txt', utf8.encode(note)]];
   for (const take of report.attempts) {
     const stem = String(take.roundPosition).padStart(4, '0') + '-' + take.target;
     files.push([folder + '/' + stem + '.json', json(take)]);

@@ -109,13 +109,12 @@ export async function loadEngine() {
   if (status) throw new Error(`评价引擎初始化失败（${status}）`);
   const [engineSha256, lessonSha256, modelSha256] = await Promise.all([code, lesson, model].map(fingerprint));
 
-  const phone = id => {
-    if (id === NONE) return "";
-    const at = tpe.phoneName(id);
-    if (!at) return String(id);
+  const readString = at => {
+    if (!at) return null;
     const memory = bytes();
     return decoder.decode(memory.subarray(at, memory.indexOf(0, at)));
   };
+  const phone = id => id === NONE ? "" : (readString(tpe.phoneName(id)) ?? String(id));
   const readPhone = (view, at) => ({
     index: view.getUint8(at), expected: phone(view.getUint8(at + 1)), observed: phone(view.getUint8(at + 2)),
     error: view.getUint8(at + 3), margin: view.getInt16(at + 4, true),
@@ -147,6 +146,7 @@ export async function loadEngine() {
   }
   return {
     capability: model ? "phoneme_assessment" : "template_similarity",
+    version: readString(tpe.engineVersion?.()),
     assets: { engineSha256, lessonSha256, modelSha256 },
     begin: word => tpe.begin(word),
     feed(pcm) {

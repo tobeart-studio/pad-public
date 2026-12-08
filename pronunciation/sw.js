@@ -1,5 +1,5 @@
 // The build replaces the revision with a digest covering the entire offline bundle.
-const cacheName = "pad-pronunciation-" + new URL(self.registration.scope).pathname + "@1ddc96c8e137aa54a375";
+const cacheName = "pad-pronunciation-" + new URL(self.registration.scope).pathname + "@7ec1c99c459b39d59408";
 const files = ["index.html", "practice.css", "practice.js", "round-store.js", "test-pack.js",
   "assess.js", "audio.js", "lesson.json", "lesson.bin", "model.bin", "tpe.wasm", "lexical.mjs", "lexical.sha256",
   ...["decoder.mjs", "soundswallower.web.wasm", "dict.txt", "feat_params.json", "noisedict.txt",

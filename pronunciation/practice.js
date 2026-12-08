@@ -24,7 +24,7 @@ const manual = $("assess");
 const random = $("random");
 let engine, recognize, words, index = 0, microphone, active, round, session, busy = false, nextTimer;
 let orderIndex = 0, generation = 0, report, localCollector = false;
-let db, lessonId, scoringVersion;
+let db, lessonId, scoringVersion, engineVersion;
 document.body.dataset.board = passport ? "passport" : "eink";
 const boardLinks = document.querySelectorAll("nav a");
 boardLinks[passport ? 1 : 0].setAttribute("aria-current", "page");
@@ -311,7 +311,7 @@ function save(take, captured, stopReason) {
   const result = captured?.result;
   const entry = {
     schemaVersion: 1, sessionId: recording?.id, takeId: n, source: "browser",
-    profile, lessonId, scoringVersion, wordId: word.word_id, target: word.text, syllables: word.syllables,
+    profile, lessonId, scoringVersion, engineVersion, wordId: word.word_id, target: word.text, syllables: word.syllables,
     mode: take.automatic ? "random" : "manual", roundId: take.roundId, roundSeed: take.seed, roundPosition: take.position,
     recordedAt: take.recordedAt, timingMs: take.timing, stopReason, sampleRate: 16000, input: take.deviceInput,
     samples: pcm?.length ?? 0, audioStatus: recording ? pcm?.length ? "complete" : "missing" : "not_saved",
@@ -532,6 +532,11 @@ async function mount() {
   engine = phonemes;
   recognize = lexical;
   engine.assets.lexicalSha256 = digest;
+  engineVersion = engine.version;
+  if (engineVersion && engine.assets.engineSha256) {
+    engineVersion += `+${engine.assets.engineSha256.slice(0, 8)}.${digest.slice(0, 8)}`;
+  }
+  $("engine-version").textContent = engineVersion ? "算法内核 TPE " + engineVersion : "算法内核版本未记录";
   $("scoring-version").textContent = "评分 " + scoringVersion;
   if (engine.capability !== "phoneme_assessment") throw new Error("缺少离线音素模型");
   if (tester) {
@@ -609,7 +614,7 @@ async function mount() {
     }));
     report = {
       schemaVersion: 1, id: crypto.randomUUID(), startedAt: new Date().toISOString(), source: "browser",
-      profile, lessonId, scoringVersion, seed, order: order.map(i => words[i].text), state: "active", assets: engine.assets,
+      profile, lessonId, scoringVersion, engineVersion, seed, order: order.map(i => words[i].text), state: "active", assets: engine.assets,
       attempts: [], summary: summarize([]), testPack: withPack, saveAudio: withPack || (localCollector && $("save-round-audio").checked),
     };
     round = {order, report, recordings: withPack ? new Map() : null};
