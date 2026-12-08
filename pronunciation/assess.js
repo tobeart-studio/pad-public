@@ -12,9 +12,33 @@ const NONE = 255;
 const decoder = new TextDecoder();
 
 const WORKLET = `registerProcessor("pad-capture", class extends AudioWorkletProcessor {
+  constructor() {
+    super();
+    this.ratio = sampleRate / 16000;
+    this.remaining = this.ratio;
+    this.sum = 0;
+  }
   process(inputs) {
-    const channel = inputs[0][0];
-    if (channel) this.port.postMessage(channel.slice());
+    const channel = inputs[0]?.[0];
+    if (!channel) return true;
+    if (this.ratio === 1) { this.port.postMessage(channel.slice()); return true; }
+    // Integrate over each output sample, carrying the fractional boundary across callbacks.
+    const output = [];
+    for (const sample of channel) {
+      let left = 1;
+      while (left > 1e-8) {
+        const part = Math.min(this.remaining, left);
+        this.sum += part * sample;
+        left -= part;
+        this.remaining -= part;
+        if (this.remaining < 1e-8) {
+          output.push(this.sum / this.ratio);
+          this.sum = 0;
+          this.remaining = this.ratio;
+        }
+      }
+    }
+    if (output.length) this.port.postMessage(Float32Array.from(output));
     return true;
   }
 });`;
@@ -158,7 +182,7 @@ export async function loadEngine() {
 }
 
 export function requestMicrophone() {
-  if (!navigator.mediaDevices?.getUserMedia) throw new Error("请从 localhost 或 127.0.0.1 打开页面");
+  if (!navigator.mediaDevices?.getUserMedia) throw new Error("请通过 HTTPS 或本机 localhost 打开页面");
   return navigator.mediaDevices.getUserMedia({
     audio: { channelCount: 1, echoCancellation: false, noiseSuppression: false, autoGainControl: false },
   });

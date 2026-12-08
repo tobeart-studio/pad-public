@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>30 词朗读测试</title>
-  <link rel="stylesheet" href="practice.css?v=3">
-  <script type="module" src="practice.js?v=3"></script>
+  <title>50 词库 · 随机读 20 词</title>
+  <link rel="stylesheet" href="practice.css">
+  <script type="module" src="practice.js"></script>
 </head>
 <body data-view="tester" data-phase="ready">
   <main>
     <header>
-      <h1 id="title">30 词朗读测试</h1>
+      <h1 id="title">50 词库 · 随机读 20 词</h1>
       <nav class="operator" aria-label="设备版本">
         <a href="?board=eink">E-Ink4 Plus</a>
         <a href="?board=passport">AI Passport</a>
@@ -26,8 +26,9 @@
         <div class="tester-totals">
           <span>已完成 <strong id="tester-count"></strong></span>
           <span>累计合格 <strong id="tester-passed"></strong></span>
-          <span>累计得分 <strong id="tester-score"></strong></span>
+          <span>平均分 <strong id="tester-score"></strong><small id="tester-scored"></small></span>
         </div>
+        <p id="tester-latest" aria-live="polite"></p>
         <progress id="tester-progress" aria-label="已完成词数" value="0"></progress>
       </section>
       <section class="word" aria-label="跟读词卡">
@@ -38,10 +39,14 @@
       </section>
       <p id="instruction" class="operator"></p>
       <output id="status" aria-live="polite">正在加载…</output>
+      <p class="tester" id="offline-state" role="status"></p>
+      <p class="tester" id="backup-state" role="status"></p>
       <section class="tester">
         <button id="record-pack" type="button">开始测试</button>
         <a id="pack-download" hidden></a>
       </section>
+      <ol class="tester" id="tester-details" hidden></ol>
+      <details class="tester" id="past-rounds" hidden><summary>本机已保存的测试包</summary><ul></ul></details>
       <div class="controls operator">
         <button id="authorize" type="button">授权麦克风</button>
         <button id="assess" type="button">开始录音</button>
@@ -55,9 +60,9 @@
           <button id="download-round" type="button" disabled>下载联测日志</button>
         </div>
         <label class="round-progress" for="round-progress">
-          <span>已完成</span> <strong id="round-count">0 / 30</strong>
+          <span>已完成</span> <strong id="round-count">0 / 20</strong>
         </label>
-        <progress id="round-progress" value="0" max="30"></progress>
+        <progress id="round-progress" value="0" max="20"></progress>
         <p id="round-latest" aria-live="polite"></p>
         <dl class="round-metrics">
           <div><dt id="round-score-label">当前得分</dt><dd id="round-score">—</dd></div>
@@ -66,7 +71,7 @@
           <div><dt>最长连对</dt><dd id="round-best">0 次</dd></div>
         </dl>
         <p id="round-breakdown"></p>
-        <p class="round-note">正确率按合格词数 ÷ 已评词数计算。总分为已评词的平均分，无练习分的词按 0 分计。</p>
+        <p class="round-note">正确率按合格词数 ÷ 已评词数计算。平均分按有分题数计算。</p>
         <p id="round-storage" class="round-note" role="status"></p>
         <p id="round-audio-status" class="round-note" role="status"></p>
       </section>

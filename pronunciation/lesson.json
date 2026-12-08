@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "lesson_id": "en_practice_l001",
+  "lesson_id": "en_web50_l001",
   "language": "en",
   "reference_accent": "en-GB",
   "phone_set_id": "en_arpa40_v1",
   "frontend_id": "lite_mel32_v1",
-  "note": "Stable IDs for the thirty-word practice pack. Variants share the en_arpa40_v1 phone set.",
+  "note": "Volunteer first readings. Syllables and stress use the reference pronunciation.",
   "words": [
     {
       "word_id": 0,
@@ -17,14 +17,19 @@
         "D AA L F AH N"
       ],
       "rivals": [
-        "dolphins",
-        "coffin",
         "dolly",
-        "often",
-        "muffin",
-        "golden"
+        "coffin"
       ],
-      "zh": "海豚"
+      "zh": "海豚",
+      "syllables": 2,
+      "primaryStress": 1,
+      "weakSyllables": [
+        2
+      ],
+      "contrasts": {
+        "dolly": "D AA L IY",
+        "coffin": "K AO F IH N"
+      }
     },
     {
       "word_id": 1,
@@ -35,15 +40,17 @@
         "AW AH L"
       ],
       "rivals": [
-        "owls",
         "howl",
-        "all",
-        "our",
-        "oil",
-        "out",
-        "how"
+        "all"
       ],
-      "zh": "猫头鹰"
+      "zh": "猫头鹰",
+      "syllables": 1,
+      "primaryStress": 1,
+      "weakSyllables": [],
+      "contrasts": {
+        "howl": "HH AW L",
+        "all": "AO L"
+      }
     },
     {
       "word_id": 2,
@@ -54,15 +61,17 @@
         "HH W EY L"
       ],
       "rivals": [
-        "whales",
         "well",
-        "wall",
-        "way",
-        "while",
-        "veil",
-        "wheel"
+        "wall"
       ],
-      "zh": "鲸"
+      "zh": "鲸",
+      "syllables": 1,
+      "primaryStress": 1,
+      "weakSyllables": [],
+      "contrasts": {
+        "well": "W EH L",
+        "wall": "W AO L"
+      }
     },
     {
       "word_id": 3,
@@ -72,14 +81,19 @@
         "AE P AH L"
       ],
       "rivals": [
-        "apples",
         "ample",
-        "happy",
-        "april",
-        "couple",
-        "at"
+        "april"
       ],
-      "zh": "苹果"
+      "zh": "苹果",
+      "syllables": 2,
+      "primaryStress": 1,
+      "weakSyllables": [
+        2
+      ],
+      "contrasts": {
+        "ample": "AE M P AH L",
+        "april": "EY P R AH L"
+      }
     },
     {
       "word_id": 4,
@@ -90,14 +104,19 @@
         "P EH N S IH L"
       ],
       "rivals": [
-        "pencils",
         "pension",
-        "pen",
-        "council",
-        "cancel",
-        "pistol"
+        "pen"
       ],
-      "zh": "铅笔"
+      "zh": "铅笔",
+      "syllables": 2,
+      "primaryStress": 1,
+      "weakSyllables": [
+        2
+      ],
+      "contrasts": {
+        "pension": "P EH N SH AH N",
+        "pen": "P EH N"
+      }
     },
     {
       "word_id": 5,
@@ -107,17 +126,17 @@
         "K AY T"
       ],
       "rivals": [
-        "kites",
         "kit",
-        "cat",
-        "cut",
-        "coat",
-        "kind",
-        "quite",
-        "tight",
-        "kate"
+        "cat"
       ],
-      "zh": "风筝"
+      "zh": "风筝",
+      "syllables": 1,
+      "primaryStress": 1,
+      "weakSyllables": [],
+      "contrasts": {
+        "kit": "K IH T",
+        "cat": "K AE T"
+      }
     },
     {
       "word_id": 6,
@@ -128,15 +147,16 @@
       ],
       "rivals": [
         "pray",
-        "pay",
-        "lay",
-        "plate",
-        "played",
-        "plain",
-        "clay",
-        "ply"
+        "pay"
       ],
-      "zh": "玩"
+      "zh": "玩",
+      "syllables": 1,
+      "primaryStress": 1,
+      "weakSyllables": [],
+      "contrasts": {
+        "pray": "P R EY",
+        "pay": "P EY"
+      }
     },
     {
       "word_id": 7,
@@ -146,14 +166,17 @@
         "M Y UW Z IH K"
       ],
       "rivals": [
-        "musical",
         "musing",
-        "magic",
-        "muse",
-        "museum",
-        "physic"
+        "musical"
       ],
-      "zh": "音乐"
+      "zh": "音乐",
+      "syllables": 2,
+      "primaryStress": 1,
+      "weakSyllables": [],
+      "contrasts": {
+        "musing": "M Y UW Z IH NG",
+        "musical": "M Y UW Z IH K AH L"
+      }
     },
     {
       "word_id": 8,
@@ -164,15 +187,19 @@
         "HH AE N D S AH M"
       ],
       "rivals": [
-        "hands",
-        "handsomely",
-        "ransom",
-        "hansom",
-        "random",
-        "awesome",
-        "and some"
+        "hand",
+        "hamster"
       ],
-      "zh": "英俊的"
+      "zh": "英俊的",
+      "syllables": 2,
+      "primaryStress": 1,
+      "weakSyllables": [
+        2
+      ],
+      "contrasts": {
+        "hand": "HH AE N D",
+        "hamster": "HH AE M S T ER"
+      }
     },
     {
       "word_id": 9,
@@ -183,15 +210,20 @@
       ],
       "rivals": [
         "ship",
-        "sheet",
         "cheap",
-        "sleep",
-        "she",
-        "shape",
         "seep",
-        "shop"
+        "sheet"
       ],
-      "zh": "绵羊"
+      "zh": "绵羊",
+      "syllables": 1,
+      "primaryStress": 1,
+      "weakSyllables": [],
+      "contrasts": {
+        "ship": "SH IH P",
+        "cheap": "CH IY P",
+        "seep": "S IY P",
+        "sheet": "SH IY T"
+      }
     },
     {
       "word_id": 10,
@@ -202,10 +234,16 @@
         "K AE T"
       ],
       "rivals": [
-        "cap",
-        "bat",
-        "cut"
-      ]
+        "cut",
+        "cap"
+      ],
+      "syllables": 1,
+      "primaryStress": 1,
+      "weakSyllables": [],
+      "contrasts": {
+        "cut": "K AH T",
+        "cap": "K AE P"
+      }
     },
     {
       "word_id": 11,
@@ -218,9 +256,15 @@
       ],
       "rivals": [
         "dock",
-        "dig",
-        "log"
-      ]
+        "dig"
+      ],
+      "syllables": 1,
+      "primaryStress": 1,
+      "weakSyllables": [],
+      "contrasts": {
+        "dock": "D AA K",
+        "dig": "D IH G"
+      }
     },
     {
       "word_id": 12,
@@ -232,9 +276,15 @@
       ],
       "rivals": [
         "bed",
-        "bud",
-        "burp"
-      ]
+        "birth"
+      ],
+      "syllables": 1,
+      "primaryStress": 1,
+      "weakSyllables": [],
+      "contrasts": {
+        "bed": "B EH D",
+        "birth": "B ER TH"
+      }
     },
     {
       "word_id": 13,
@@ -245,10 +295,16 @@
         "F IH SH"
       ],
       "rivals": [
-        "fit",
-        "dish",
-        "wish"
-      ]
+        "fist",
+        "dish"
+      ],
+      "syllables": 1,
+      "primaryStress": 1,
+      "weakSyllables": [],
+      "contrasts": {
+        "fist": "F IH S T",
+        "dish": "D IH SH"
+      }
     },
     {
       "word_id": 14,
@@ -259,10 +315,16 @@
         "B UH K"
       ],
       "rivals": [
-        "buck",
         "boot",
-        "look"
-      ]
+        "back"
+      ],
+      "syllables": 1,
+      "primaryStress": 1,
+      "weakSyllables": [],
+      "contrasts": {
+        "boot": "B UW T",
+        "back": "B AE K"
+      }
     },
     {
       "word_id": 15,
@@ -274,9 +336,15 @@
       ],
       "rivals": [
         "pin",
-        "pan",
-        "ten"
-      ]
+        "pan"
+      ],
+      "syllables": 1,
+      "primaryStress": 1,
+      "weakSyllables": [],
+      "contrasts": {
+        "pin": "P IH N",
+        "pan": "P AE N"
+      }
     },
     {
       "word_id": 16,
@@ -288,9 +356,15 @@
       ],
       "rivals": [
         "cap",
-        "cut",
-        "pup"
-      ]
+        "cut"
+      ],
+      "syllables": 1,
+      "primaryStress": 1,
+      "weakSyllables": [],
+      "contrasts": {
+        "cap": "K AE P",
+        "cut": "K AH T"
+      }
     },
     {
       "word_id": 17,
@@ -302,9 +376,15 @@
       ],
       "rivals": [
         "bad",
-        "bet",
-        "red"
-      ]
+        "bet"
+      ],
+      "syllables": 1,
+      "primaryStress": 1,
+      "weakSyllables": [],
+      "contrasts": {
+        "bad": "B AE D",
+        "bet": "B EH T"
+      }
     },
     {
       "word_id": 18,
@@ -315,10 +395,16 @@
         "S AH N"
       ],
       "rivals": [
-        "sin",
-        "fun",
+        "soon",
         "sum"
-      ]
+      ],
+      "syllables": 1,
+      "primaryStress": 1,
+      "weakSyllables": [],
+      "contrasts": {
+        "soon": "S UW N",
+        "sum": "S AH M"
+      }
     },
     {
       "word_id": 19,
@@ -329,10 +415,16 @@
         "M UW N"
       ],
       "rivals": [
-        "mood",
-        "move",
-        "noon"
-      ]
+        "noon",
+        "mood"
+      ],
+      "syllables": 1,
+      "primaryStress": 1,
+      "weakSyllables": [],
+      "contrasts": {
+        "noon": "N UW N",
+        "mood": "M UW D"
+      }
     },
     {
       "word_id": 20,
@@ -344,10 +436,16 @@
         "S T AA R"
       ],
       "rivals": [
-        "start",
-        "scar",
-        "stir"
-      ]
+        "stay",
+        "scar"
+      ],
+      "syllables": 1,
+      "primaryStress": 1,
+      "weakSyllables": [],
+      "contrasts": {
+        "stay": "S T EY",
+        "scar": "S K AA R"
+      }
     },
     {
       "word_id": 21,
@@ -358,10 +456,16 @@
         "R EY N"
       ],
       "rivals": [
-        "train",
         "ran",
-        "ray"
-      ]
+        "lane"
+      ],
+      "syllables": 1,
+      "primaryStress": 1,
+      "weakSyllables": [],
+      "contrasts": {
+        "ran": "R AE N",
+        "lane": "L EY N"
+      }
     },
     {
       "word_id": 22,
@@ -373,9 +477,15 @@
       ],
       "rivals": [
         "three",
-        "free",
-        "try"
-      ]
+        "tea"
+      ],
+      "syllables": 1,
+      "primaryStress": 1,
+      "weakSyllables": [],
+      "contrasts": {
+        "three": "TH R IY",
+        "tea": "T IY"
+      }
     },
     {
       "word_id": 23,
@@ -388,9 +498,15 @@
       ],
       "rivals": [
         "bell",
-        "call",
         "bowl"
-      ]
+      ],
+      "syllables": 1,
+      "primaryStress": 1,
+      "weakSyllables": [],
+      "contrasts": {
+        "bell": "B EH L",
+        "bowl": "B OW L"
+      }
     },
     {
       "word_id": 24,
@@ -402,9 +518,15 @@
       ],
       "rivals": [
         "hot",
-        "cat",
         "ham"
-      ]
+      ],
+      "syllables": 1,
+      "primaryStress": 1,
+      "weakSyllables": [],
+      "contrasts": {
+        "hot": "HH AA T",
+        "ham": "HH AE M"
+      }
     },
     {
       "word_id": 25,
@@ -416,9 +538,15 @@
       ],
       "rivals": [
         "she",
-        "show",
         "chew"
-      ]
+      ],
+      "syllables": 1,
+      "primaryStress": 1,
+      "weakSyllables": [],
+      "contrasts": {
+        "she": "SH IY",
+        "chew": "CH UW"
+      }
     },
     {
       "word_id": 26,
@@ -430,9 +558,15 @@
       ],
       "rivals": [
         "mill",
-        "silk",
-        "milks"
-      ]
+        "silk"
+      ],
+      "syllables": 1,
+      "primaryStress": 1,
+      "weakSyllables": [],
+      "contrasts": {
+        "mill": "M IH L",
+        "silk": "S IH L K"
+      }
     },
     {
       "word_id": 27,
@@ -447,9 +581,17 @@
       ],
       "rivals": [
         "waiter",
-        "wetter",
         "walker"
-      ]
+      ],
+      "syllables": 2,
+      "primaryStress": 1,
+      "weakSyllables": [
+        2
+      ],
+      "contrasts": {
+        "waiter": "W EY T ER",
+        "walker": "W AO K ER"
+      }
     },
     {
       "word_id": 28,
@@ -461,9 +603,19 @@
         "B AH N AE N AH"
       ],
       "rivals": [
-        "bananas",
-        "bandana"
-      ]
+        "bandana",
+        "bananas"
+      ],
+      "syllables": 3,
+      "primaryStress": 2,
+      "weakSyllables": [
+        1,
+        3
+      ],
+      "contrasts": {
+        "bandana": "B AE N D AE N AH",
+        "bananas": "B AH N AE N AH Z"
+      }
     },
     {
       "word_id": 29,
@@ -475,9 +627,465 @@
       ],
       "rivals": [
         "red",
-        "breadth",
         "brad"
-      ]
+      ],
+      "syllables": 1,
+      "primaryStress": 1,
+      "weakSyllables": [],
+      "contrasts": {
+        "red": "R EH D",
+        "brad": "B R AE D"
+      }
+    },
+    {
+      "word_id": 30,
+      "text": "rabbit",
+      "zh": "兔子",
+      "ipa": "ˈræbɪt",
+      "variants": [
+        "R AE B IH T"
+      ],
+      "rivals": [
+        "rapid",
+        "habit"
+      ],
+      "syllables": 2,
+      "primaryStress": 1,
+      "weakSyllables": [],
+      "contrasts": {
+        "rapid": "R AE P IH D",
+        "habit": "HH AE B IH T"
+      }
+    },
+    {
+      "word_id": 31,
+      "text": "tiger",
+      "zh": "老虎",
+      "ipa": "ˈtaɪɡə",
+      "variants": [
+        "T AY G AH",
+        "T AY G ER"
+      ],
+      "rivals": [
+        "tighter",
+        "timer"
+      ],
+      "syllables": 2,
+      "primaryStress": 1,
+      "weakSyllables": [
+        2
+      ],
+      "contrasts": {
+        "tighter": "T AY T ER",
+        "timer": "T AY M ER"
+      }
+    },
+    {
+      "word_id": 32,
+      "text": "panda",
+      "zh": "熊猫",
+      "ipa": "ˈpændə",
+      "variants": [
+        "P AE N D AH"
+      ],
+      "rivals": [
+        "pan",
+        "panther"
+      ],
+      "syllables": 2,
+      "primaryStress": 1,
+      "weakSyllables": [
+        2
+      ],
+      "contrasts": {
+        "pan": "P AE N",
+        "panther": "P AE N TH ER"
+      }
+    },
+    {
+      "word_id": 33,
+      "text": "monkey",
+      "zh": "猴子",
+      "ipa": "ˈmʌŋki",
+      "variants": [
+        "M AH NG K IY"
+      ],
+      "rivals": [
+        "money",
+        "donkey"
+      ],
+      "syllables": 2,
+      "primaryStress": 1,
+      "weakSyllables": [],
+      "contrasts": {
+        "money": "M AH N IY",
+        "donkey": "D AA NG K IY"
+      }
+    },
+    {
+      "word_id": 34,
+      "text": "lemon",
+      "zh": "柠檬",
+      "ipa": "ˈlemən",
+      "variants": [
+        "L EH M AH N"
+      ],
+      "rivals": [
+        "lesson",
+        "melon"
+      ],
+      "syllables": 2,
+      "primaryStress": 1,
+      "weakSyllables": [
+        2
+      ],
+      "contrasts": {
+        "lesson": "L EH S AH N",
+        "melon": "M EH L AH N"
+      }
+    },
+    {
+      "word_id": 35,
+      "text": "carrot",
+      "zh": "胡萝卜",
+      "ipa": "ˈkærət",
+      "variants": [
+        "K AE R AH T",
+        "K AE R IH T"
+      ],
+      "rivals": [
+        "parrot",
+        "carry"
+      ],
+      "syllables": 2,
+      "primaryStress": 1,
+      "weakSyllables": [
+        2
+      ],
+      "contrasts": {
+        "parrot": "P AE R AH T",
+        "carry": "K AE R IY"
+      }
+    },
+    {
+      "word_id": 36,
+      "text": "table",
+      "zh": "桌子",
+      "ipa": "ˈteɪbəl",
+      "variants": [
+        "T EY B AH L"
+      ],
+      "rivals": [
+        "cable",
+        "stable"
+      ],
+      "syllables": 2,
+      "primaryStress": 1,
+      "weakSyllables": [
+        2
+      ],
+      "contrasts": {
+        "cable": "K EY B AH L",
+        "stable": "S T EY B AH L"
+      }
+    },
+    {
+      "word_id": 37,
+      "text": "window",
+      "zh": "窗户",
+      "ipa": "ˈwɪndəʊ",
+      "variants": [
+        "W IH N D OW"
+      ],
+      "rivals": [
+        "widow",
+        "windy"
+      ],
+      "syllables": 2,
+      "primaryStress": 1,
+      "weakSyllables": [],
+      "contrasts": {
+        "widow": "W IH D OW",
+        "windy": "W IH N D IY"
+      }
+    },
+    {
+      "word_id": 38,
+      "text": "garden",
+      "zh": "花园",
+      "ipa": "ˈɡɑːdən",
+      "variants": [
+        "G AA D AH N",
+        "G AA R D AH N"
+      ],
+      "rivals": [
+        "guard",
+        "golden"
+      ],
+      "syllables": 2,
+      "primaryStress": 1,
+      "weakSyllables": [
+        2
+      ],
+      "contrasts": {
+        "guard": "G AA R D",
+        "golden": "G OW L D AH N"
+      }
+    },
+    {
+      "word_id": 39,
+      "text": "sunset",
+      "zh": "日落",
+      "ipa": "ˈsʌnset",
+      "variants": [
+        "S AH N S EH T"
+      ],
+      "rivals": [
+        "sun",
+        "subset"
+      ],
+      "syllables": 2,
+      "primaryStress": 1,
+      "weakSyllables": [],
+      "contrasts": {
+        "sun": "S AH N",
+        "subset": "S AH B S EH T"
+      }
+    },
+    {
+      "word_id": 40,
+      "text": "elephant",
+      "zh": "大象",
+      "ipa": "ˈelɪfənt",
+      "variants": [
+        "EH L IH F AH N T",
+        "EH L AH F AH N T"
+      ],
+      "rivals": [
+        "element",
+        "elegant"
+      ],
+      "syllables": 3,
+      "primaryStress": 1,
+      "weakSyllables": [
+        2,
+        3
+      ],
+      "contrasts": {
+        "element": "EH L AH M AH N T",
+        "elegant": "EH L AH G AH N T"
+      }
+    },
+    {
+      "word_id": 41,
+      "text": "animal",
+      "zh": "动物",
+      "ipa": "ˈænɪməl",
+      "variants": [
+        "AE N IH M AH L",
+        "AE N AH M AH L"
+      ],
+      "rivals": [
+        "animate",
+        "annual"
+      ],
+      "syllables": 3,
+      "primaryStress": 1,
+      "weakSyllables": [
+        2,
+        3
+      ],
+      "contrasts": {
+        "animate": "AE N AH M EY T",
+        "annual": "AE N Y UW AH L"
+      }
+    },
+    {
+      "word_id": 42,
+      "text": "potato",
+      "zh": "土豆",
+      "ipa": "pəˈteɪtəʊ",
+      "variants": [
+        "P AH T EY T OW",
+        "P AH T EY D OW"
+      ],
+      "rivals": [
+        "tomato",
+        "pot"
+      ],
+      "syllables": 3,
+      "primaryStress": 2,
+      "weakSyllables": [
+        1
+      ],
+      "contrasts": {
+        "tomato": "T AH M EY T OW",
+        "pot": "P AA T"
+      }
+    },
+    {
+      "word_id": 43,
+      "text": "tomato",
+      "zh": "番茄",
+      "ipa": "təˈmɑːtəʊ",
+      "variants": [
+        "T AH M AA T OW",
+        "T AH M EY T OW",
+        "T AH M EY D OW"
+      ],
+      "rivals": [
+        "potato",
+        "tomorrow"
+      ],
+      "syllables": 3,
+      "primaryStress": 2,
+      "weakSyllables": [
+        1
+      ],
+      "contrasts": {
+        "potato": "P AH T EY T OW",
+        "tomorrow": "T AH M AA R OW"
+      }
+    },
+    {
+      "word_id": 44,
+      "text": "computer",
+      "zh": "电脑",
+      "ipa": "kəmˈpjuːtə",
+      "variants": [
+        "K AH M P Y UW T AH",
+        "K AH M P Y UW T ER"
+      ],
+      "rivals": [
+        "compute",
+        "commuter"
+      ],
+      "syllables": 3,
+      "primaryStress": 2,
+      "weakSyllables": [
+        1,
+        3
+      ],
+      "contrasts": {
+        "compute": "K AH M P Y UW T",
+        "commuter": "K AH M Y UW T ER"
+      }
+    },
+    {
+      "word_id": 45,
+      "text": "bicycle",
+      "zh": "自行车",
+      "ipa": "ˈbaɪsɪkəl",
+      "variants": [
+        "B AY S IH K AH L",
+        "B AY S AH K AH L"
+      ],
+      "rivals": [
+        "cycle",
+        "icicle"
+      ],
+      "syllables": 3,
+      "primaryStress": 1,
+      "weakSyllables": [
+        2,
+        3
+      ],
+      "contrasts": {
+        "cycle": "S AY K AH L",
+        "icicle": "AY S IH K AH L"
+      }
+    },
+    {
+      "word_id": 46,
+      "text": "dinosaur",
+      "zh": "恐龙",
+      "ipa": "ˈdaɪnəsɔː",
+      "variants": [
+        "D AY N AH S AO",
+        "D AY N AH S AO R"
+      ],
+      "rivals": [
+        "diner",
+        "dinar"
+      ],
+      "syllables": 3,
+      "primaryStress": 1,
+      "weakSyllables": [
+        2
+      ],
+      "contrasts": {
+        "diner": "D AY N ER",
+        "dinar": "D IY N AA R"
+      }
+    },
+    {
+      "word_id": 47,
+      "text": "umbrella",
+      "zh": "雨伞",
+      "ipa": "ʌmˈbrelə",
+      "variants": [
+        "AH M B R EH L AH"
+      ],
+      "rivals": [
+        "umbrellas",
+        "fella"
+      ],
+      "syllables": 3,
+      "primaryStress": 2,
+      "weakSyllables": [
+        3
+      ],
+      "contrasts": {
+        "umbrellas": "AH M B R EH L AH Z",
+        "fella": "F EH L AH"
+      }
+    },
+    {
+      "word_id": 48,
+      "text": "kangaroo",
+      "zh": "袋鼠",
+      "ipa": "ˌkæŋɡəˈruː",
+      "variants": [
+        "K AE NG G AH R UW"
+      ],
+      "rivals": [
+        "kanga",
+        "kangaroos"
+      ],
+      "syllables": 3,
+      "primaryStress": 3,
+      "weakSyllables": [
+        2
+      ],
+      "contrasts": {
+        "kanga": "K AE NG G AH",
+        "kangaroos": "K AE NG G AH R UW Z"
+      }
+    },
+    {
+      "word_id": 49,
+      "text": "holiday",
+      "zh": "假日",
+      "ipa": "ˈhɒlədeɪ",
+      "variants": [
+        "HH AA L AH D EY",
+        "HH AO L AH D EY",
+        "HH AA L IH D EY"
+      ],
+      "rivals": [
+        "hollow",
+        "hallway"
+      ],
+      "syllables": 3,
+      "primaryStress": 1,
+      "weakSyllables": [
+        2
+      ],
+      "contrasts": {
+        "hollow": "HH AA L OW",
+        "hallway": "HH AO L W EY"
+      }
     }
-  ]
+  ],
+  "scoring_version": "intelligibility-v1"
 }
